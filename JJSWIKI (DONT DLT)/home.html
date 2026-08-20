@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="mn">
+  <head>
+    <title>JJS Вики</title>
+    <meta charset="utf-8">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+      :root{
+        --accent:#e74c3c;
+        --card-bg:#111;
+        --ui-bg:rgba(0,0,0,0.86);
+      }
+
+      html,body{
+        height:100%;
+        margin:0;
+        font-family: 'Press Start 2P', monospace;
+        color:#f2f2f2;
+      }
+
+      body{
+        background: #000 url('image/Main/trainjjs.webp') center/cover fixed no-repeat;
+        -webkit-font-smoothing:antialiased;
+        padding-top:72px;
+      }
+
+            body > nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 12px 24px;
+        background: rgba(0, 0, 0, 0.92);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        z-index: 9999;
+        box-sizing: border-box;
+        overflow: visible;
+      }
+
+      body > nav img {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        object-fit: cover;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      body > nav h1 {
+        margin: 0;
+        font-size: 16px;
+        letter-spacing: 1px;
+        white-space: nowrap;
+      }
+
+      body > nav a,
+      body > nav summary {
+        color: #ddd;
+        margin-left: 12px;
+        text-decoration: none;
+        font-size: 12px;
+      }
+
+      body > nav summary {
+        list-style: none;
+      }
+
+      body > nav details {
+        position: relative;
+      }
+
+      body > nav details summary::-webkit-details-marker {
+        display: none;
+      }
+
+      body > nav details[open] summary {
+        color: #fff;
+      }
+
+      body > nav .dropdown {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        min-width: 220px;
+        background: rgba(10, 10, 10, 0.98);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        padding: 10px 0;
+        box-shadow: 0 24px 54px rgba(0, 0, 0, 0.45);
+        z-index: 10000;
+      }
+
+      body > nav .dropdown a {
+        display: block;
+        padding: 10px 18px;
+        color: #ddd;
+        text-decoration: none;
+        font-size: 12px;
+      }
+
+      body > nav .dropdown a:hover {
+        background: rgba(255, 255, 255, 0.06);
+        color: #fff;
+      }
+
+      body > nav details:not([open]) .dropdown {
+        display: none;
+      }
+
+
+      main{
+        max-width:1100px;
+        margin:56px auto 42px;
+        padding:0 20px;
+      }
+
+      .content-card{
+        background:var(--card-bg);
+        border:1px solid rgba(255,255,255,.08);
+        border-radius:18px;
+        padding:36px;
+        box-shadow:0 8px 30px rgba(0,0,0,0.6);
+        backdrop-filter:blur(10px);
+      }
+
+      .content-card h1{
+        font-family:'Press Start 2P', monospace;
+        text-align:center;
+        font-size:34px;
+        margin:0;
+      }
+
+      .content-card h3{
+        text-align:center;
+        color:#ddd;
+        font-weight:400;
+        margin:14px 0 0;
+        font-family:'Press Start 2P', monospace;
+        font-size:14px;
+      }
+
+      .content-card hr{
+        border:0;
+        border-top:1px solid rgba(255,255,255,.10);
+        margin:18px 0;
+      }
+
+      .content-card .nav-links{
+        margin-top:18px;
+      }
+
+      .content-card .nav-links h2{
+        font-size:14px;
+        margin:0 0 12px;
+      }
+
+      .content-card .nav-links a{
+        display:inline-block;
+        margin-right:12px;
+        color:#1a73e8;
+      }
+
+      .carousel{
+        width:100%;
+        max-width:100%;
+        margin:20px auto;
+        position:relative;
+        overflow:hidden;
+        border:1px solid rgba(255,255,255,.08);
+        background:#0d0d0d;
+        border-radius:16px;
+      }
+
+      .carousel-track{
+        display:flex;
+        transition:transform 0.5s ease;
+      }
+
+      .carousel-slide{
+        min-width:100%;
+        box-sizing:border-box;
+      }
+
+      .carousel-slide img{
+        width:100%;
+        display:block;
+        height:420px;
+        object-fit:cover;
+      }
+
+      .arrow{
+        position:absolute;
+        top:50%;
+        transform:translateY(-50%);
+        background:rgba(255,255,255,0.9);
+        border-radius:50%;
+        width:48px;
+        height:48px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        cursor:pointer;
+        user-select:none;
+        font-size:18px;
+      }
+
+      .arrow.left{ left:10px; }
+      .arrow.right{ right:10px; }
+
+      .thumbnails{
+        display:flex;
+        gap:10px;
+        overflow-x:auto;
+        padding:12px;
+        align-items:center;
+        justify-content:flex-start;
+        background: rgba(255,255,255,.04);
+      }
+
+      .thumbnails img{
+        width:120px;
+        height:76px;
+        object-fit:cover;
+        cursor:pointer;
+        border:2px solid transparent;
+        border-radius:12px;
+      }
+
+      .thumbnails img.active{
+        border-color:#e74c3c;
+      }
+
+      .carousel-viewport{ overflow:hidden; }
+
+      .thumb-arrow{
+        position:absolute;
+        top:50%;
+        transform:translateY(-50%);
+        background:rgba(255,255,255,0.95);
+        width:34px;
+        height:34px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        border-radius:50%;
+        cursor:pointer;
+        z-index:50;
+        font-size:14px;
+      }
+
+      .thumb-arrow.left{ left:8px; }
+      .thumb-arrow.right{ right:8px; }
+
+      .thumbnails-wrapper{ max-width:900px; margin:0 auto; position:relative; }
+
+      @media (max-width:960px){
+        .carousel-slide img{ height:300px; }
+        .thumbnails img{ width:90px; height:56px; }
+      }
+
+      @media (max-width:760px){
+        .carousel{ width:95%; }
+        body>nav h1{ font-size:16px; }
+        .content-card{ padding:24px; }
+        .content-card h1{ font-size:28px; }
+      }
+      .support{text-align: center;padding: 20px;}
+    </style>
+  </head>
+  <body>
+                <nav>
+      <img src="image/jjs-logo.webp" alt="JJS logo">
+      <h1>Jujutsu Shenanigans вики |</h1>
+
+      <details>
+        <summary>Судлах</summary>
+        <div class="dropdown">
+          <a href="home.html">- Нүүр хуудас</a>
+          <a href="badges.html">- Шагналууд</a>  <a href="gamespasses.html">- GamePasses</a>
+        </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Тоглоом</summary>
+        <div class="dropdown">
+          <a href="updatelog.html">- Шинэчлэлтүүд</a>
+          <a href="control&mechanics.html">- Удирдлага ба механизм</a>
+        
+      </details>
+
+      <details>
+        <summary>Дүрүүд</summary>
+        <div class="dropdown">
+          <a href="completechar.html">- Complete дүрүүд</a>
+          <a href="baseonly.html">- Base Only дүрүүд</a>
+          <a href="earlyacess.html">- Early Access</a>
+        </div>
+      </details>
+
+      <details>
+        <summary>Интерфейс</summary>
+        <div class="dropdown">
+        
+        </div>
+      </details>
+
+      <details>
+        <summary>Вики Нийгэм</summary>
+        <div class="dropdown">
+          <a href="communityguideline.html">- Олон нийтийн журам</a>
+        </div>
+      </details>
+    </nav>
+
+
+
+
+  <main>
+    <section class="content-card">
+      <header>
+        <h1>Монгол хэл дээрх анхны JJS Викид тавтай морилно уу</h1>
+        <hr>
+        <h3>Энэхүү сайт нь Tze хөгжүүлсэн Roblox-ын Jujutsu Shenanigans тулааны тоглоомд зориулагдсан энгийн вики юм.</h3>
+        <hr>
+      </header>
+
+      <div class="carousel" id="carousel">
+        <div class="arrow left" id="prev">&#8592;</div>
+        <div class="arrow right" id="next">&#8594;</div>
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="track">
+            <div class="carousel-slide"><img src="image/Main/bath.webp" alt="слайд 1"></div>
+            <div class="carousel-slide"><img src="image/Main/tjjs.webp" alt="слайд 2"></div>
+            <div class="carousel-slide"><img src="image/Main/trainjjs.webp" alt="слайд 3"></div>
+            <div class="carousel-slide"><img src="image/Main/wickjjs.webp" alt="слайд 4"></div>
+          </div>
+        </div>
+        <div class="thumbnails-wrapper">
+          <div class="thumb-arrow left" id="thumbPrev">&#9664;</div>
+          <div class="thumb-arrow right" id="thumbNext">&#9654;</div>
+          <div class="thumbnails" id="thumbs">
+            <img src="image/Main/bath.webp" data-index="0" class="active" alt="жижиг 1">
+            <img src="image/Main/tjjs.webp" data-index="1" alt="жижиг 2">
+            <img src="image/Main/trainjjs.webp" data-index="2" alt="жижиг 3">
+            <img src="image/Main/wickjjs.webp" data-index="3" alt="жижиг 4">
+          </div>
+        </div>
+        <p class="support">Энэхүү вики нь <a href="https://jujutsu-shenanigans.fandom.com/wiki/Jujutsu_Shenanigans_Wiki">"Jujutsu Shenanigans Fandom"</a>-аас МАШ ИХ САНАА АВСАН БОЛНО. Ойлгогдохгуй зүйл байж магадгүй бол бүрэн эхийг орж үзээрэй.❤️</p>
+      </div>
+
+      <nav class="nav-links">
+        <hr>
+        <h2>Навигац</h2>
+        <a href="characters.html">Дүрүүд</a>
+        <a href="control&mechanics.html">Удирдлага ба механизм</a>
+        <a href="https://discord.com/invite/bKaUchYTZK">Албан ёсны Discord</a>
+        <hr>
+      </nav>
+    </section>
+  </main>
+
+  <script>
+      (function(){
+        const track = document.getElementById('track');
+        const slides = Array.from(track.children);
+        const thumbs = Array.from(document.getElementById('thumbs').querySelectorAll('img'));
+        const prev = document.getElementById('prev');
+        const next = document.getElementById('next');
+        const carousel = document.getElementById('carousel');
+        let index = 0;
+        const total = slides.length;
+
+        function update(){
+          track.style.transform = `translateX(-${index*100}%)`;
+          thumbs.forEach(t=> t.classList.toggle('active', Number(t.dataset.index)===index));
+          const active = thumbs[index];
+          if(active) active.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+        }
+
+        prev.addEventListener('click', ()=>{ index = (index-1+total)%total; update(); resetAuto(); });
+        next.addEventListener('click', ()=>{ index = (index+1)%total; update(); resetAuto(); });
+        thumbs.forEach(t => t.addEventListener('click', ()=>{ index = Number(t.dataset.index); update(); resetAuto(); }));
+
+        let autoId = null;
+        function startAuto(){ autoId = setInterval(()=>{ index = (index+1)%total; update(); }, 4000); }
+        function resetAuto(){ clearInterval(autoId); startAuto(); }
+        startAuto();
+        carousel.addEventListener('mouseenter', ()=> clearInterval(autoId));
+        carousel.addEventListener('mouseleave', ()=> startAuto());
+
+        // initial layout
+        update();
+
+        // thumbnail arrow scrolling with smooth fallback
+        const thumbsContainer = document.getElementById('thumbs');
+        const thumbPrev = document.getElementById('thumbPrev');
+        const thumbNext = document.getElementById('thumbNext');
+        const THUMB_SCROLL = 240;
+        function smoothScrollContainer(container, delta){
+          if(!container) return;
+          if('scrollBy' in container){
+            try{ container.scrollBy({ left: delta, behavior: 'smooth' }); return; }catch(e){}
+          }
+          // fallback animation
+          const start = container.scrollLeft;
+          const target = start + delta;
+          const duration = 400;
+          const startTime = performance.now();
+          function step(t){
+            const elapsed = t - startTime;
+            const p = Math.min(elapsed / duration, 1);
+            const ease = 0.5 - Math.cos(p * Math.PI) / 2; // easeInOut
+            container.scrollLeft = Math.round(start + (target - start) * ease);
+            if(p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        }
+
+        if(thumbPrev && thumbNext && thumbsContainer){
+          thumbPrev.addEventListener('click', ()=>{ smoothScrollContainer(thumbsContainer, -THUMB_SCROLL); });
+          thumbNext.addEventListener('click', ()=>{ smoothScrollContainer(thumbsContainer, THUMB_SCROLL); });
+        }
+      })();
+    </script>
+      <script>
+      const dropdowns = document.querySelectorAll('nav details');
+      dropdowns.forEach((details) => {
+        details.addEventListener('toggle', () => {
+          if (!details.open) return;
+          dropdowns.forEach((other) => {
+            if (other !== details) other.open = false;
+          });
+        });
+      });
+    </script>
+</body>
+</html>

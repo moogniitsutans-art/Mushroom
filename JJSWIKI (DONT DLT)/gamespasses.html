@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="mn">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шагналууд</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg:#040404;
+        --surface:rgba(18,18,18,.96);
+        --surface-strong:rgba(255,255,255,.08);
+        --text:#f2f2f2;
+        --muted:#bbb;
+        --accent:#ffd700;
+        --success:#7cff7c;
+        --danger:#ff6d6d;
+        --ui:#111;
+      }
+
+      * {
+        box-sizing:border-box;
+      }
+
+      html, body {
+        min-height:100%;
+        margin:0;
+        font-family:'Press Start 2P', monospace;
+        color:var(--text);
+        background: #000 url('image/Main/wickjjs.webp') center/cover fixed no-repeat;
+      }
+
+      body {
+        padding-top:84px;
+      }
+
+            body > nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 12px 24px;
+        background: rgba(0, 0, 0, 0.92);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        z-index: 9999;
+        box-sizing: border-box;
+        overflow: visible;
+      }
+
+      body > nav img {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        object-fit: cover;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      body > nav h1 {
+        margin: 0;
+        font-size: 16px;
+        letter-spacing: 1px;
+        white-space: nowrap;
+      }
+
+      body > nav a,
+      body > nav summary {
+        color: #ddd;
+        margin-left: 12px;
+        text-decoration: none;
+        font-size: 12px;
+      }
+
+      body > nav summary {
+        list-style: none;
+      }
+
+      body > nav details {
+        position: relative;
+      }
+
+      body > nav details summary::-webkit-details-marker {
+        display: none;
+      }
+
+      body > nav details[open] summary {
+        color: #fff;
+      }
+
+      body > nav .dropdown {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        min-width: 220px;
+        background: rgba(10, 10, 10, 0.98);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        padding: 10px 0;
+        box-shadow: 0 24px 54px rgba(0, 0, 0, 0.45);
+        z-index: 10000;
+      }
+
+      body > nav .dropdown a {
+        display: block;
+        padding: 10px 18px;
+        color: #ddd;
+        text-decoration: none;
+        font-size: 12px;
+      }
+
+      body > nav .dropdown a:hover {
+        background: rgba(255, 255, 255, 0.06);
+        color: #fff;
+      }
+
+      body > nav details:not([open]) .dropdown {
+        display: none;
+      }
+
+
+      main{
+        max-width:1120px;
+        margin:0 auto 42px;
+        padding:0 20px;
+      }
+
+      .content-card {
+        background:var(--surface);
+        border:1px solid var(--surface-strong);
+        border-radius:18px;
+        padding:34px;
+        box-shadow:0 18px 60px rgba(0,0,0,.45);
+        backdrop-filter:blur(10px);
+      }
+
+      .content-card h1 {
+        margin:0;
+        font-size:30px;
+        text-align:center;
+        letter-spacing:1px;
+      }
+
+      .content-card h2 {
+        margin:16px 0 10px;
+        font-size:18px;
+        letter-spacing:1px;
+      }
+
+      .content-card hr {
+        border:0;
+        border-top:1px solid rgba(255,255,255,.10);
+        margin:14px 0 22px;
+      }
+
+      .content-card p {
+        margin:0;
+        line-height:1.9;
+        color:var(--muted);
+        font-size:14px;
+      }
+
+      .badge-table {
+        width:100%;
+        border-collapse:collapse;
+        table-layout:fixed;
+      }
+
+      .badge-table th,
+      .badge-table td {
+        padding:18px 16px;
+        border-bottom:1px solid rgba(255,255,255,.08);
+        vertical-align:middle;
+      }
+
+      .badge-table th {
+        font-size:11px;
+        text-transform:uppercase;
+        letter-spacing:1px;
+        color:rgba(255,255,255,.72);
+        text-align:left;
+      }
+
+      .badge-table td {
+        color:var(--text);
+        word-break:break-word;
+      }
+
+      .badge-table th:first-child,
+      .badge-table td:first-child {
+        width:30%;
+      }
+
+      .badge-table th:nth-child(2),
+      .badge-table td:nth-child(2) {
+        width:14%;
+      }
+
+      .badge-table th:nth-child(3),
+      .badge-table td:nth-child(3) {
+        width:41%;
+      }
+
+      .badge-table th:nth-child(4),
+      .badge-table td:nth-child(4) {
+        width:15%;
+      }
+
+      .badge-cell {
+        font-weight:700;
+      }
+
+      .badge-icon-cell {
+        text-align:center;
+      }
+
+      .badge-icon-cell img {
+        width:100px;
+        max-width:100%;
+        height:auto;
+        display:inline-block;
+        border-radius:18px;
+        border:1px solid rgba(255,255,255,.08);
+        box-shadow:0 18px 40px rgba(0,0,0,.35);
+      }
+
+      .badge-name {
+        margin-top:14px;
+        font-size:14px;
+        color:var(--accent);
+      }
+
+      .desc-cell {
+        line-height:1.8;
+        color:rgba(235,235,235,.88);
+        font-size:13px;
+      }
+
+      .status {
+        display:inline-block;
+        padding:10px 14px;
+        border-radius:999px;
+        font-size:11px;
+        letter-spacing:.08em;
+        text-transform:uppercase;
+      }
+
+      .status.obtainable {
+        background:rgba(124,255,124,.14);
+        color:var(--success);
+      }
+
+      .status.unobtainable {
+        background:rgba(255,109,109,.12);
+        color:var(--danger);
+      }
+
+      .badge-table tr:nth-child(even) {
+        background:rgba(255,255,255,.02);
+      }
+
+      .badge-table tr:hover {
+        background:rgba(255,255,255,.05);
+      }
+
+      @media (max-width:900px) {
+        body > nav { flex-wrap:wrap; gap:12px; height:auto; padding:12px 18px; }
+        .content-card { padding:26px; }
+        .badge-table th, .badge-table td { padding:14px 12px; }
+        .badge-cell img { width:120px; }
+      }
+
+      @media (max-width:680px) {
+        .badge-table, .badge-table thead, .badge-table tbody, .badge-table th, .badge-table td, .badge-table tr {
+          display:block;
+        }
+
+        .badge-table tr {
+          margin-bottom:14px;
+          border-bottom:1px solid rgba(255,255,255,.08);
+        }
+
+        .badge-table th {
+          display:none;
+        }
+
+        .badge-table td {
+          display:flex;
+          flex-direction:column;
+          gap:10px;
+          padding:14px 10px;
+        }
+
+        .badge-cell {
+          display:flex;
+          flex-direction:column;
+          gap:10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+                <nav>
+      <img src="image/jjs-logo.webp" alt="JJS logo">
+      <h1>Jujutsu Shenanigans вики |</h1>
+
+      <details>
+        <summary>Судлах</summary>
+        <div class="dropdown">
+          <a href="home.html">- Нүүр хуудас</a>
+             <a href="gamespasses.html">- GamePasses</a>
+          <a href="badges.html">- Шагналууд</a>
+        </div>
+      </details>
+
+      <details>
+        <summary>Тоглоом</summary>
+        <div class="dropdown">
+          <a href="updatelog.html">- Шинэчлэлтүүд</a>
+          <a href="control&mechanics.html">- Удирдлага ба механизм</a>
+     
+        </div>
+      </details>
+
+      <details>
+        <summary>Дүрүүд</summary>
+        <div class="dropdown">
+          <a href="completechar.html">- Complete дүрүүд</a>
+          <a href="baseonly.html">- Base Only дүрүүд</a>
+          <a href="earlyacess.html">- Early Access</a>
+        </div>
+      </details>
+
+      <details>
+        <summary>Интерфейс</summary>
+        <div class="dropdown">
+         
+        </div>
+      </details>
+
+      <details>
+        <summary>Вики Нийгэм</summary>
+        <div class="dropdown">
+          <a href="communityguideline.html">- Олон нийтийн журам</a>
+        </div>
+      </details>
+    </nav>
+
+
+
+
+    <main>
+      <section class="content-card">
+        <header>
+          <h1>GamePasses</h1><hr>
+         <p>GamePasses нь зөвхөн Robux-аар худалдан авч болдог бүтээгдэхүүн бөгөөд тоглоомын туршлагыг сайжруулахад ашиглагддаг. Early Access-ээс бусад ямар ч GamePass тулаанд нөлөөлдөггүй.</p>
+<br>
+          <p>Шагналууд нь Jujutsu Shenanigans тоглоомд тодорхой шаардлагыг биелүүлсэн үед авдаг онцгой тэмдэглэл юм.
+             Одоогоор 3 шагнал олж авах боломжгүй болсон бөгөөд 1 шагнал олж авах боломжтой байна.</p><br>
+        </header>
+         <table class="badge-table">
+            <thead>
+              <tr>
+                <th>GamePass</th>
+                <th>Үнэ</th>
+                <th>Тайлбар</th>
+                <th>Икон</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="badge-cell">Early Access</td>
+                <td>300 Robux</td>
+                <td class="desc-cell">Дутуу дүрүүдэд нэвтрэх боломжийг олгодог.</td>
+                <td class="badge-icon-cell"><img src="image/gamepass/earlyaccjjs.webp" alt="Early Access"></td>
+              </tr>
+              <tr>
+                <td class="badge-cell">Awakened Outfits</td>
+                <td>100 Robux</td>
+                <td class="desc-cell">Change your look while you are awakened (generally).</td>
+                <td class="badge-icon-cell"><img src="image/gamepass/AWK_OUTFITS.webp" alt="Awakened Outfits"></td>
+              </tr>
+              <tr>
+                <td class="badge-cell">Илүү их Build хадгалах</td>
+                <td>125 Robux</td>
+                <td class="desc-cell">Adds 3 extra save slots for saving your builds in build mode.</td>
+                <td class="badge-icon-cell"><img src="image/gamepass/Buildsloticon.webp" alt="Илүү их Build хадгалах"></td>
+              </tr>
+              <tr>
+                <td class="badge-cell">Захиалгат алах дуу</td>
+                <td>100 Robux</td>
+                <td class="desc-cell">Customize the sound that plays when you finish a player.</td>
+                <td class="badge-icon-cell"><img src="image/gamepass/Kill_sounds.webp" alt="Захиалгат алах дуу"></td>
+              </tr>
+              <tr>
+                <td class="badge-cell">More Emote Slots</td>
+                <td>150 Robux</td>
+                <td class="desc-cell">Allows you to have 4 extra emote slots.</td>
+                <td class="badge-icon-cell"><img src="image/gamepass/More_emote_slots.webp" alt="More Emote Slots"></td>
+              </tr>
+              <tr>
+                <td class="badge-cell">Хоёр дахь эмоцын хуудас</td>
+                <td>175 Robux</td>
+                <td class="desc-cell">Adds an additional page of emotes.</td>
+                <td class="badge-icon-cell"><img src="image/gamepass/Second_Emote_slot.webp" alt="Хоёр дахь эмоцын хуудас"></td>
+              </tr>
+            </tbody>
+          </table>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="mn">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Badges</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg:#040404;
+        --surface:rgba(18,18,18,.96);
+        --surface-strong:rgba(255,255,255,.08);
+        --text:#f2f2f2;
+        --muted:#bbb;
+        --accent:#ffd700;
+        --success:#7cff7c;
+        --danger:#ff6d6d;
+        --ui:#111;
+      }
+
+      * {
+        box-sizing:border-box;
+      }
+
+      html, body {
+        min-height:100%;
+        margin:0;
+        font-family:'Press Start 2P', monospace;
+        color:var(--text);
+        background: #000 url('image/Main/wickjjs.webp') center/cover fixed no-repeat;
+      }
+
+      body {
+        padding-top:84px;
+      }
+
+            body > nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 12px 24px;
+        background: rgba(0, 0, 0, 0.92);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        z-index: 9999;
+        box-sizing: border-box;
+        overflow: visible;
+      }
+
+      body > nav img {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        object-fit: cover;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      body > nav h1 {
+        margin: 0;
+        font-size: 16px;
+        letter-spacing: 1px;
+        white-space: nowrap;
+      }
+
+      body > nav a,
+      body > nav summary {
+        color: #ddd;
+        margin-left: 12px;
+        text-decoration: none;
+        font-size: 12px;
+      }
+
+      body > nav summary {
+        list-style: none;
+      }
+
+      body > nav details {
+        position: relative;
+      }
+
+      body > nav details summary::-webkit-details-marker {
+        display: none;
+      }
+
+      body > nav details[open] summary {
+        color: #fff;
+      }
+
+      body > nav .dropdown {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        min-width: 220px;
+        background: rgba(10, 10, 10, 0.98);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        padding: 10px 0;
+        box-shadow: 0 24px 54px rgba(0, 0, 0, 0.45);
+        z-index: 10000;
+      }
+
+      body > nav .dropdown a {
+        display: block;
+        padding: 10px 18px;
+        color: #ddd;
+        text-decoration: none;
+        font-size: 12px;
+      }
+
+      body > nav .dropdown a:hover {
+        background: rgba(255, 255, 255, 0.06);
+        color: #fff;
+      }
+
+      body > nav details:not([open]) .dropdown {
+        display: none;
+      }
+
+
+      main{
+        max-width:1120px;
+        margin:0 auto 42px;
+        padding:0 20px;
+      }
+
+      .content-card {
+        background:var(--surface);
+        border:1px solid var(--surface-strong);
+        border-radius:18px;
+        padding:34px;
+        box-shadow:0 18px 60px rgba(0,0,0,.45);
+        backdrop-filter:blur(10px);
+      }
+
+      .content-card h1 {
+        margin:0;
+        font-size:30px;
+        text-align:center;
+        letter-spacing:1px;
+      }
+
+      .content-card h2 {
+        margin:16px 0 10px;
+        font-size:18px;
+        letter-spacing:1px;
+      }
+
+      .content-card hr {
+        border:0;
+        border-top:1px solid rgba(255,255,255,.10);
+        margin:14px 0 22px;
+      }
+
+      .content-card p {
+        margin:0;
+        line-height:1.9;
+        color:var(--muted);
+        font-size:14px;
+      }
+
+      .badge-table {
+        width:100%;
+        border-collapse:collapse;
+      }
+
+      .badge-table th,
+      .badge-table td {
+        padding:18px 16px;
+        border-bottom:1px solid rgba(255,255,255,.08);
+        vertical-align:middle;
+      }
+
+      .badge-table th {
+        font-size:11px;
+        text-transform:uppercase;
+        letter-spacing:1px;
+        color:rgba(255,255,255,.72);
+        text-align:left;
+      }
+
+      .badge-table td {
+        color:var(--text);
+      }
+
+      .badge-cell {
+        min-width:260px;
+      }
+
+      .badge-cell img {
+        width:145px;
+        height:auto;
+        display:block;
+        border-radius:18px;
+        border:1px solid rgba(255,255,255,.08);
+        box-shadow:0 18px 40px rgba(0,0,0,.35);
+      }
+
+      .badge-name {
+        margin-top:14px;
+        font-size:14px;
+        color:var(--accent);
+      }
+
+      .desc-cell {
+        line-height:1.8;
+        color:rgba(235,235,235,.88);
+        font-size:13px;
+      }
+
+      .status {
+        display:inline-block;
+        padding:10px 14px;
+        border-radius:999px;
+        font-size:11px;
+        letter-spacing:.08em;
+        text-transform:uppercase;
+      }
+
+      .status.obtainable {
+        background:rgba(124,255,124,.14);
+        color:var(--success);
+      }
+
+      .status.unobtainable {
+        background:rgba(255,109,109,.12);
+        color:var(--danger);
+      }
+
+      .badge-table tr:nth-child(even) {
+        background:rgba(255,255,255,.02);
+      }
+
+      .badge-table tr:hover {
+        background:rgba(255,255,255,.05);
+      }
+
+      @media (max-width:900px) {
+        body > nav { flex-wrap:wrap; gap:12px; height:auto; padding:12px 18px; }
+        .content-card { padding:26px; }
+        .badge-table th, .badge-table td { padding:14px 12px; }
+        .badge-cell img { width:120px; }
+      }
+
+      @media (max-width:680px) {
+        .badge-table, .badge-table thead, .badge-table tbody, .badge-table th, .badge-table td, .badge-table tr {
+          display:block;
+        }
+
+        .badge-table tr {
+          margin-bottom:14px;
+          border-bottom:1px solid rgba(255,255,255,.08);
+        }
+
+        .badge-table th {
+          display:none;
+        }
+
+        .badge-table td {
+          display:flex;
+          flex-direction:column;
+          gap:10px;
+          padding:14px 10px;
+        }
+
+        .badge-cell {
+          display:flex;
+          flex-direction:column;
+          gap:10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+                <nav>
+      <img src="image/jjs-logo.webp" alt="JJS logo">
+      <h1>Jujutsu Shenanigans вики |</h1>
+
+      <details>
+        <summary>Судлах</summary>
+        <div class="dropdown">
+          <a href="home.html">- Нүүр хуудас</a>
+                <a href="gamespasses.html">- GamePasses</a>
+          <a href="badges.html">- Шагналууд</a>
+        </div>
+      </details>
+
+      <details>
+        <summary>Тоглоом</summary>
+        <div class="dropdown">
+          <a href="updatelog.html">- Шинэчлэлтүүд</a>
+          <a href="control&mechanics.html">- Удирдлага ба механизм</a>
+    
+        </div>
+      </details>
+
+      <details>
+        <summary>Дүрүүд</summary>
+        <div class="dropdown">
+          <a href="completechar.html">- Complete дүрүүд</a>
+          <a href="baseonly.html">- Base Only дүрүүд</a>
+          <a href="earlyacess.html">- Early Access</a>
+        </div>
+      </details>
+
+      <details>
+        <summary>Тоглоомын нүүр</summary>
+        <div class="dropdown">
+         
+        </div>
+      </details>
+
+      <details>
+        <summary>Вики Хамт Олон</summary>
+        <div class="dropdown">
+          <a href="communityguideline.html">- Олон нийтийн журам</a>
+        </div>
+      </details>
+    </nav>
+
+
+
+
+    <main>
+      <section class="content-card">
+        <header>
+          <h1>Badges</h1>
+          <h2>
+          "Badges"
+           гэж юу вэ?</h2>
+          <hr>
+          <p>"Badges" нь Jujutsu Shenanigans тоглоомд тодорхой шаардлагыг биелүүлсэн үед авдаг онцгой тэмдэглэл юм.
+             Одоогоор 3 шагнал олж авах боломжгүй болсон бөгөөд 1 шагнал олж авах боломжтой байна.</p><br>
+        </header>
+        
+
+        <section>
+          <h2>Одоогийн тоглоом дахь "Badges"</h2>
+          <hr>
+          <table class="badge-table">
+            <thead>
+              <tr>
+                <th>Badge</th>
+                <th>Тайлбар</th>
+                <th>Олж авах боломж</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="badge-cell">
+                  <img src="image/achiev/your1stkil.png" alt="First Kill">
+                  <div class="badge-name">Анхны Kill</div>
+                </td>
+                <td class="desc-cell">Jujutsu Shenanigans-д анхны алаагаа авах</td>
+                <td><span class="status obtainable">Олж авах боломжтой</span></td>
+              </tr>
+              <tr>
+                <td class="badge-cell">
+                  <img src="image/achiev/file 0 deleted.webp" alt="FILE 0 DELETED">
+                  <div class="badge-name">ХУУДАС 0 УСТГАГДСАН</div>
+                </td>
+                <td class="desc-cell">
+Ингээд бид туйлын цэгт хүрлээ. Энд бидэнд үлдсэн зүйл алга. Энэ утгагүй ертөнцийг устгаад, дараагийн ертөнц рүү шилжицгээе. "Jujutsu Shenanigans"-д "Cursed Child"-ийг ашиглан анхны ялалтаа байгуулаарай (ингэснээр "Jump Showdown"-д "Vessel"-ийг нээх болно).</td>
+                <td><span class="status unobtainable">Олж авах боломжгүй</span></td>
+              </tr>
+              <tr>
+                <td class="badge-cell">
+                  <img src="image/achiev/trophy jjs.png" alt="Trophy Shenanigans">
+                  <div class="badge-name">Цом Shenanigans</div>
+                </td>
+                <td class="desc-cell">Medal.TV-ийн тулааны даалгаврыг биелүүлснээр олж авна!</td>
+                <td><span class="status unobtainable">Олж авах боломжгүй</span></td>
+              </tr>
+              <tr>
+                <td class="badge-cell">
+                  <img src="image/achiev/bouquet jjs.png" alt="Bouquet Shenanigans">
+                  <div class="badge-name">
+                    Цэцгийн Багц Shenanigans</div>
+                </td>
+                <td class="desc-cell">Medal.TV-ийн тулааны даалгаврыг биелүүлснээр олж авна!</td>
+                <td><span class="status unobtainable">Олж авах боломжгүй</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </section>
+    </main>
+      <script>
+      const dropdowns = document.querySelectorAll('nav details');
+      dropdowns.forEach((details) => {
+        details.addEventListener('toggle', () => {
+          if (!details.open) return;
+          dropdowns.forEach((other) => {
+            if (other !== details) other.open = false;
+          });
+        });
+      });
+    </script>
+</body>
+</html>

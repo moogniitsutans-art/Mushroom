@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="mn">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бүрэн дүрүүд | JJS Вики</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg:#000;
+        --surface:rgba(15,15,15,.96);
+        --surface-strong:rgba(255,255,255,.08);
+        --text:#f2f2f2;
+        --muted:#bbb;
+      }
+      * { box-sizing:border-box; }
+      html, body { margin:0; min-height:100%; font-family:'Press Start 2P', monospace; color:var(--text); background:#000 url('image/Main/wickjjs.webp') center/cover fixed no-repeat; }
+      body { padding-top:84px; }
+      body > nav { position:fixed; top:0; left:0; right:0; display:flex; align-items:center; gap:16px; padding:12px 24px; background:rgba(0,0,0,.92); border-bottom:1px solid rgba(255,255,255,.08); z-index:9999; box-sizing:border-box; overflow:visible; }
+      body > nav img { width:48px; height:48px; border-radius:12px; object-fit:cover; border:1px solid rgba(255,255,255,.12); }
+      body > nav h1 { margin:0; font-size:16px; letter-spacing:1px; white-space:nowrap; }
+      body > nav a, body > nav summary { color:#ddd; margin-left:12px; text-decoration:none; font-size:12px; }
+      body > nav summary { list-style:none; }
+      body > nav details { position:relative; }
+      body > nav details summary::-webkit-details-marker { display:none; }
+      body > nav details[open] summary { color:#fff; }
+      body > nav .dropdown { position:absolute; top:calc(100% + 10px); left:0; min-width:220px; background:rgba(10,10,10,.98); border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:10px 0; box-shadow:0 24px 54px rgba(0,0,0,.45); z-index:10000; }
+      body > nav .dropdown a { display:block; padding:10px 18px; color:#ddd; text-decoration:none; font-size:12px; }
+      body > nav .dropdown a:hover { background:rgba(255,255,255,.06); color:#fff; }
+      body > nav details:not([open]) .dropdown { display:none; }
+      main { max-width:1120px; margin:0 auto 40px; padding:0 20px; }
+      .page-header { background:rgba(10,10,10,.88); border:1px solid rgba(255,255,255,.08); border-radius:22px; padding:34px; box-shadow:0 18px 60px rgba(0,0,0,.45); }
+      .page-header h1 { margin:0 0 16px; font-size:32px; }
+      .page-header p { margin:0; color:var(--muted); font-size:14px; line-height:1.9; }
+      /* character table and thumbnails */
+      .characters-table { width:100%; border-collapse:collapse; margin-top:18px; }
+      .characters-table td, .characters-table th { border:1px solid rgba(255,255,255,.06); vertical-align:top; padding:18px; }
+      .char-cell-thumb { width:200px; text-align:center; }
+      .char-thumb { width:140px; height:140px; object-fit:cover; border-radius:6px; display:block; margin:0 auto; box-shadow: 0 8px 24px rgba(0,0,0,.6); }
+      .char-name { display:block; margin-top:10px; font-size:14px; font-weight:700; color:#fff; text-shadow: 0 6px 18px rgba(0,0,0,.6); }
+      /* colored caption glow helpers */
+      .glow-blue { color:#49b7ff; text-shadow: 0 6px 18px rgba(73,183,255,.18), 0 2px 6px rgba(73,183,255,.28); }
+      .glow-pink { color:#ed2020; text-shadow: 0 6px 18px rgba(255,102,196,.16), 0 2px 6px rgba(255,102,196,.26); }
+      .moves-list { color:var(--text); }
+      .moves-list h3 { margin:0 0 8px; }
+      .versions { width:120px; text-align:center; color:var(--muted); }
+      .characters-title { font-size:40px; margin:0 0 12px; background:linear-gradient(90deg,#ff6b6b,#ffd93d,#49b7ff,#c77cff); :text; color:transparent; }
+      .section-subtitle { text-align:center; font-size:22px; margin:18px 0 8px; }
+      .subtitle-muted { text-align:center; color:var(--muted); margin:0 0 18px; }
+      .characters-table thead th { background:rgba(10,10,10,.92); font-weight:700; padding:14px; text-align:left; }
+      .versions-sub { display:flex; gap:8px; justify-content:center; align-items:center; font-size:12px; color:var(--muted); }
+      .versions-sub span { padding:4px 8px; }
+      .versions-sub span + span { border-left:1px solid rgba(255,255,255,.06); padding-left:12px; }
+      .moves-list ul { margin:0 0 12px 20px; padding:0; list-style:disc; }
+      .char-badge { display:inline-block; width:14px; height:14px; border-radius:4px; margin-right:8px; vertical-align:middle; background:linear-gradient(180deg,#49b7ff,#0b78c9); box-shadow:0 6px 18px rgba(73,183,255,.18); }
+      .char-badge.red { background:linear-gradient(180deg,#ff66c4,#c42b2b); box-shadow:0 6px 18px rgba(255,102,196,.12); }
+    </style>
+  </head>
+  <body>
+            <nav>
+      <img src="image/jjs-logo.webp" alt="JJS logo">
+      <h1>Jujutsu Shenanigans вики |</h1>
+
+      <details>
+        <summary>Судлах</summary>
+        <div class="dropdown">
+          <a href="home.html">- Нүүр хуудас</a>
+              <a href="gamespasses.html">- GamePasses</a>
+          <a href="badges.html">- Шагналууд</a>
+        </div>
+      </details>
+
+      <details>
+        <summary>Тоглоом</summary>
+        <div class="dropdown">
+          <a href="updatelog.html">- Шинэчлэлтүүд</a>
+          <a href="control&mechanics.html">- Удирдлага ба механизм</a>
+      
+        </div>
+      </details>
+
+      <details>
+        <summary>Дүрүүд</summary>
+        <div class="dropdown">
+          <a href="completechar.html">- Complete дүрүүд</a>
+          <a href="baseonly.html">- Base Only дүрүүд</a>
+          <a href="earlyacess.html">- Early Access </a>
+        </div>
+      </details>
+
+      <details>
+        <summary>Интерфейс</summary>
+        <div class="dropdown">
+         
+        </div>
+      </details>
+
+      <details>
+        <summary>Вики Нийгэм</summary>
+        <div class="dropdown">
+          <a href="communityguideline.html">- Олон нийтийн журам</a>
+        </div>
+      </details>
+    </nav>
+
+
+
+    <main>
+      <section class="page-header">
+        <h1 class="characters-title">Дүрүүд</h1>
+        <p>Дэлгэцийн зүүн дээд буланд байрлах "Дүрүүд" цэсийг дарснаар тоглоомын бүх дүрүүдийг харуулсан унадаг цэс нээгдэнэ. Одоогийн байдлаар нийт 27 мэдэгдэж буй дүр байдаг бөгөөд заримыг нь тодорхой нөхцөл хангагдсаны дараа л тоглох боломжтой.</p>
+        <h2 class="section-subtitle">Бүрэн</h2>
+        <p class="subtitle-muted">Бүрэн боловсронгуй болсон, бүх тоглогчид нээлттэй ашиглах боломжтой дүрүүд. Одоогийн байдлаар тоглоомд 14 бүрэн дүр багтсан байна:</p>
+      </section>
+
+      <section class="characters-section">
+      <table class="characters-table">
+        <thead>
+          <tr>
+            <th>Дүр</th>
+            <th>Үйлдэл</th>
+            <th class="versions">Хувилбар<div class="versions-sub"><span>Нэмсэн</span><span>Бүрэн</span></div></th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td class="char-cell-thumb">
+            <img class="char-thumb" src="image/characters/Honored_One.webp" alt="Honored One">
+            <span class="char-name glow-blue">Honored One</span>
+          </td>
+          <td class="moves-list">
+            <ul>
+              <li>(1) Lapse Blue</li>
+              <li>(2) Reversal Red</li>
+              <li>(3) Rapid Punches</li>
+              <li>(4) Twofold Kick</li>
+              <li>(Special) Limitless</li>
+            </ul>
+
+            <h3>Six Eyes</h3>
+            <ul>
+              <li>(1) Lapse Blue MAX</li>
+              <li>(2) Reversal Red MAX</li>
+              <li>(3) Hollow Purple</li>
+              <li>(4) Infinite Void</li>
+              <li>(Special) Limitless</li>
+              <li>(Awakening + Special) 0.2 Domain</li>
+            </ul>
+          </td>
+          <td class="versions">V1.00</td>
+        </tr>
+
+        <tr>
+          <td class="char-cell-thumb">
+            <img class="char-thumb" src="image/characters/Vessel.webp" alt="Vessel">
+            <span class="char-name glow-pink">Vessel</span>
+          </td>
+          <td class="moves-list">
+            <li> (1) Cursed Strikes</li>
+            <li>(2) Crushing Blow</li>
+            <li>(3) Divergent Fist</li>
+            <li>(4) Manji Kick</li>
+            <li>(Special) Combat Instincts</li>
+            <h3>King of Curses</h3>
+            <ul>
+              <li>(1) Dismantle</li>
+              <li>(2) Open</li>
+              <li>(3) Rush</li>
+              <li>(4) Malevolent Shrine</li>
+              <li>(Special) Cleave</li>
+            </ul>
+          </td>
+          <td class="versions">V1.00</td>
+        </tr>
+        </tbody>
+      </table>
+      </section>
+    </main>
+    <script>
+      const dropdowns = document.querySelectorAll('nav details');
+      dropdowns.forEach((details) => {
+        details.addEventListener('toggle', () => {
+          if (!details.open) return;
+          dropdowns.forEach((other) => {
+            if (other !== details) other.open = false;
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

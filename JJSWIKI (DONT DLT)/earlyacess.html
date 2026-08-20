@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="mn">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Early Access | JJS Вики</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg:#000;
+        --surface:rgba(15,15,15,.96);
+        --surface-strong:rgba(255,255,255,.08);
+        --text:#f2f2f2;
+        --muted:#bbb;
+      }
+      * { box-sizing:border-box; }
+      html, body { margin:0; min-height:100%; font-family:'Press Start 2P', monospace; color:var(--text); background:#000 url('image/Main/wickjjs.webp') center/cover fixed no-repeat; }
+      body { padding-top:84px; }
+      body > nav { position:fixed; top:0; left:0; right:0; display:flex; align-items:center; gap:16px; padding:12px 24px; background:rgba(0,0,0,.98); border-bottom:1px solid rgba(255,255,255,.08); z-index:9999; box-sizing:border-box; overflow:visible; }
+      body > nav img { width:48px; height:48px; border-radius:12px; object-fit:cover; border:1px solid rgba(255,255,255,.12); }
+      body > nav h1 { margin:0; font-size:16px; letter-spacing:1px; white-space:nowrap; }
+      body > nav a, body > nav summary { color:#ddd; margin-left:12px; text-decoration:none; font-size:12px; }
+      body > nav summary { list-style:none; }
+      body > nav details { position:relative; }
+      body > nav details summary::-webkit-details-marker { display:none; }
+      body > nav details[open] summary { color:#fff; }
+      body > nav .dropdown { position:absolute; top:calc(100% + 10px); left:0; min-width:220px; background:rgba(10,10,10,1); border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:10px 0; box-shadow:0 24px 54px rgba(0,0,0,.45); z-index:10000; }
+      body > nav .dropdown a { display:block; padding:10px 18px; color:#ddd; text-decoration:none; font-size:12px; }
+      body > nav .dropdown a:hover { background:rgba(255,255,255,.06); color:#fff; }
+      body > nav details:not([open]) .dropdown { display:none; }
+      main { max-width:1120px; margin:0 auto 40px; padding:0 20px; }
+      .page-header { background:rgba(10,10,10,.98); border:1px solid rgba(255,255,255,.08); border-radius:22px; padding:34px; box-shadow:0 18px 60px rgba(0,0,0,.45); }
+      .page-header h1 { margin:0 0 16px; font-size:32px; }
+      .page-header p { margin:0; color:var(--muted); font-size:14px; line-height:1.9; }
+      /* shared character table styles */
+      .characters-table { width:100%; border-collapse:collapse; margin-top:18px; }
+      .characters-table td, .characters-table th { border:1px solid rgba(255,255,255,.06); vertical-align:top; padding:18px; }
+      .char-cell-thumb { width:200px; text-align:center; }
+      .char-thumb { width:180px; height:180px; object-fit:cover; border-radius:6px; display:block; margin:0 auto; box-shadow: 0 8px 24px rgba(0,0,0,.6); }
+      .char-name { display:block; margin-top:10px; font-size:14px; font-weight:700; color:#fff; text-shadow: 0 6px 18px rgba(0,0,0,.6); }
+      .glow-green { color:#6be36b; text-shadow: 0 6px 18px rgba(107,227,107,.12), 0 2px 6px rgba(107,227,107,.18); }
+      .glow-white { color:#ddd; text-shadow: 0 6px 18px rgba(255,255,255,.06); }
+      .moves-list { color:var(--text); }
+      .moves-list h3 { margin:0 0 8px; }
+      .versions { width:140px; text-align:center; color:var(--muted); }
+      .characters-title { font-size:40px; margin:0 0 12px; background:linear-gradient(90deg,#ff6b6b,#ffd93d,#49b7ff,#c77cff); -webkit-background-clip:text; color:transparent; }
+      .section-subtitle { text-align:center; font-size:22px; margin:18px 0 8px; }
+      .subtitle-muted { text-align:center; color:var(--muted); margin:0 0 18px; }
+      .moves-list ul { margin:0 0 12px 20px; padding:0; list-style:disc; }
+    </style>
+  </head>
+  <body>
+            <nav>
+      <img src="image/jjs-logo.webp" alt="JJS logo">
+      <h1>Jujutsu Shenanigans вики |</h1>
+
+      <details>
+        <summary>Судлах</summary>
+        <div class="dropdown">
+          <a href="home.html">- Нүүр хуудас</a>
+         
+             <a href="gamespasses.html">- GamePasses</a>
+          <a href="badges.html">- Шагналууд</a>
+        </div>
+      </details>
+
+      <details>
+        <summary>Тоглоом</summary>
+        <div class="dropdown">
+          <a href="updatelog.html">- Шинэчлэлтүүд</a>
+          <a href="control&mechanics.html">- Удирдлага ба механизм</a>
+       
+        </div>
+      </details>
+
+      <details>
+        <summary>Дүрүүд</summary>
+        <div class="dropdown">
+          <a href="completechar.html">- Complete дүрүүд</a>
+          <a href="baseonly.html">- Base Only дүрүүд</a>
+          <a href="earlyacess.html">- Early Access</a>
+        </div>
+      </details>
+
+      <details>
+        <summary>Интерфейс</summary>
+        <div class="dropdown">
+       
+        </div>
+      </details>
+
+      <details>
+        <summary>Вики Нийгэм</summary>
+        <div class="dropdown">
+          <a href="communityguideline.html">- Олон нийтийн журам</a>
+        </div>
+      </details>
+    </nav>
+
+
+
+    <main>
+      <section class="page-header">
+        <h1 class="characters-title">Early Access</h1>
+        <p>Бүрэн дүр тоглоомд нэмэгдэх үед ихэвчлэн дуусаагүй байдаг тул зөвхөн Early Access gamepass эзэмшигчид (300-аар худалдаж авах боломжтой) л авах боломжтой. Шинэчлэлтүүд гарах тусам дүрийн хөдөлгөөнүүд улам боловсронгуй болдог. Бүрэн болсон үед тэднийг нийтэд үнэ төлбөргүй болгох боломжтой. Одоогийн байдлаар тоглоомд <strong>2</strong> Early Access дүр байна:</p>
+      </section>
+
+      <section class="characters-section">
+      <table class="characters-table">
+        <thead>
+          <tr>
+            <th>Дүр</th>
+            <th>Үйлдэл</th>
+            <th class="versions">Нэмсэн хувилбар</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td class="char-cell-thumb">
+            <img class="char-thumb" src="image/characters/earlyacc/Disasterplantsfield.webp" alt="Disaster Plants">
+            <span class="char-name glow-green">Disaster Plants</span>
+          </td>
+          <td class="moves-list">
+            <ul>
+              <li>(1) Root Swarm</li>
+              <li>(2) Surging Thorns</li>
+              <li>(3) Bud Shot</li>
+              <li>(4) TBA</li>
+              <li>(Special) Flower Field</li>
+            </ul>
+
+            <h3>Unwrap</h3>
+            <ul>
+              <li>(1) Root Rampage</li>
+              <li>(2) TBA</li>
+              <li>(3) Cursed Buds</li>
+              <li>(4) Shining Sea of Growing Branches</li>
+              <li>(Special) Energy Absorb</li>
+            </ul>
+          </td>
+          <td class="versions">V1.74</td>
+        </tr>
+
+        <tr>
+          <td class="char-cell-thumb">
+            <img class="char-thumb" src="image/characters/earlyacc/Register.webp" alt="Register">
+            <span class="char-name glow-white">Register</span>
+          </td>
+          <td class="moves-list">
+            <ul>
+              <li>Gushing Wound</li>
+              <li>Homerun</li>
+              <li>Littering</li>
+              <li>Coupon</li>
+              <li>Piano Drop</li>
+              <li>Garage Sale</li>
+              <li>Blunt Trauma</li>
+              <li>Speed Crash</li>
+              <li>Fleche</li>
+              <li>(Special) Discard</li>
+            </ul>
+
+            <h3>Con Artistry</h3>
+            <ul>
+              <li>TBA</li>
+              <li>(Special) TBA</li>
+            </ul>
+          </td>
+          <td class="versions">V1.78</td>
+        </tr>
+        </tbody>
+      </table>
+      </section>
+    </main>
+    <script>
+      const dropdowns = document.querySelectorAll('nav details');
+      dropdowns.forEach((details) => {
+        details.addEventListener('toggle', () => {
+          if (!details.open) return;
+          dropdowns.forEach((other) => {
+            if (other !== details) other.open = false;
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
